@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mavious – all in one</title>
+    <style>
+        /* ============================================================
+           COMPLETE STYLE – Mavious (single‑file version)
+           ============================================================ */
+
+        /* ---------- RESET & BASE ---------- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #1e1e2f;
+            min-height: 100vh;
+            background: #f4f6fb;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.3s;
+        }
+
+        /* ---------- PAGE CONTAINER ---------- */
+        .page-container {
+            width: 100%;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ---------- KMU LOGO ---------- */
+        .kmu-logo {
+            width: 100px;
+            height: auto;
+            display: block;
+            margin: 0 auto 1.2rem auto;
+            filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.1));
+        }
+
+        /* ---------- NAVIGATION ---------- */
+        .nav-links {
+            margin: 1.8rem 0 2.5rem 0;
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .nav-links button {
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            color: #2c3e50;
+            padding: 0.5rem 1.2rem;
+            border-radius: 30px;
+            transition: all 0.3s ease;
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(4px);
+            border: none;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        .nav-links button:hover {
+            background: #2c3e50;
+            color: #fff;
+        }
+
+        .nav-links button.active {
+            background: #1e2b3a;
+            color: #fff;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        /* ---------- PAGE SECTIONS (hidden by default) ---------- */
+        .page-section {
+            display: none;
+        }
+
+        .page-section.active-page {
+            display: block;
+        }
+
+        /* ---------- HOME SECTION ---------- */
+        #home-section {
+            background: linear-gradient(145deg, #e8edf5 0%, #d5dce8 100%);
+            padding: 2.5rem 2rem;
+            border-radius: 48px;
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.05);
+        }
+
+        .shop-name {
+            font-size: 4.2rem;
+            font-weight: 800;
+            letter-spacing: 4px;
+            color: #1e2b3a;
+            text-transform: uppercase;
+            margin-bottom: 0.3rem;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .tagline {
+            font-size: 1.4rem;
+            color: #3a4a5e;
+            margin-bottom: 0.5rem;
+            font-weight: 400;
+        }
+
+        .welcome-text {
+            font-size: 1.2rem;
+            color: #4a5a6e;
+            background: rgba(255, 255, 255, 0.5);
+            display: inline-block;
+            padding: 0.4rem 2rem;
+            border-radius: 40px;
+            backdrop-filter: blur(4px);
+        }
+
+        /* ---------- PRODUCTS SECTION ---------- */
+        #products-section {
+            background: #f0f3f8;
+            padding: 2.5rem 2rem;
+            border-radius: 48px;
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.05);
+        }
+
+        .section-title {
+            font-size: 2.4rem;
+            font-weight: 700;
+            color: #1e2b3a;
+            margin-bottom: 0.5rem;
+            letter-spacing: 1px;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-top: 1.5rem;
+        }
+
+        .product-card {
+            background: #ffffff;
+            border-radius: 20px;
+            padding: 1.5rem 1rem 1.2rem;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .product-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 16px 36px rgba(0, 0, 0, 0.1);
+        }
+
+        .product-card img {
+            width: 100%;
+            max-width: 160px;
+            height: auto;
+            margin-bottom: 0.8rem;
+            border-radius: 12px;
+            object-fit: cover;
+        }
+
+        .product-card h3 {
+            font-size: 1.3rem;
+            color: #1e2b3a;
+            margin-bottom: 0.25rem;
+        }
+
+        .product-card p {
+            font-size: 0.95rem;
+            color: #5a6a7e;
+        }
+
+        /* background decor (subtle) */
+        .bg-decor {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('background.jpg') center / cover no-repeat;
+            opacity: 0.06;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        /* ---------- CONTACT SECTION ---------- */
+        #contact-section {
+            /* background image is set via inline style or class */
+            position: relative;
+            padding: 2.5rem 2rem;
+            border-radius: 48px;
+            background: url('background.jpg') center / cover no-repeat fixed;
+        }
+
+        /* dark overlay for readability */
+        #contact-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.35);
+            border-radius: 48px;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        #contact-section .page-container {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Contact Card */
+        .contact-card {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(8px);
+            max-width: 520px;
+            margin: 1.5rem auto 0;
+            padding: 2rem 2.5rem;
+            border-radius: 28px;
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+            text-align: left;
+        }
+
+        /* Profile placeholder (no picture) */
+        .profile-placeholder {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.8rem;
+            padding-bottom: 1.2rem;
+            border-bottom: 2px solid #e8ecf2;
+        }
+
+        .profile-icon {
+            font-size: 3rem;
+            width: 70px;
+            height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #e8ecf2;
+            border-radius: 50%;
+            color: #4a5a6e;
+        }
+
+        .profile-label {
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: #1e2b3a;
+        }
+
+        .contact-details p {
+            font-size: 1.1rem;
+            margin-bottom: 0.8rem;
+            color: #2c3e50;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .contact-details p strong {
+            min-width: 70px;
+            color: #1e2b3a;
+        }
+
+        /* ---------- RESPONSIVE ---------- */
+        @media (max-width: 600px) {
+            .shop-name {
+                font-size: 2.8rem;
+                letter-spacing: 2px;
+            }
+
+            .tagline {
+                font-size: 1.1rem;
+            }
+
+            .nav-links {
+                gap: 0.8rem;
+            }
+
+            .nav-links button {
+                font-size: 0.95rem;
+                padding: 0.4rem 1rem;
+            }
+
+            .product-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 1rem;
+            }
+
+            .contact-card {
+                padding: 1.5rem;
+            }
+
+            .profile-icon {
+                width: 55px;
+                height: 55px;
+                font-size: 2.2rem;
+            }
+
+            #home-section,
+            #products-section,
+            #contact-section {
+                padding: 1.5rem 1rem;
+                border-radius: 28px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ============================================================
+    SINGLE PAGE – ALL THREE VIEWS
+    ============================================================ -->
+
+    <!-- Background decor (visible on products page) -->
+    <div class="bg-decor"></div>
+
+    <!-- ====== HOME SECTION ====== -->
+    <section id="home-section" class="page-section active-page">
+        <div class="page-container">
+            <!-- KMU Logo -->
+            <img src="kmu-logo.png" alt="KMU Logo" class="kmu-logo" />
+
+            <h1 class="shop-name">Mavious</h1>
+            <p class="tagline">Your one-stop shop for premium gadgets &amp; accessories.</p>
+            <p class="welcome-text">Welcome! Explore our latest collection.</p>
+
+            <!-- Navigation (buttons) -->
+            <nav class="nav-links">
+                <button class="active" data-page="home">Home</button>
+                <button data-page="products">Products</button>
+                <button data-page="contact">Contact</button>
+            </nav>
+        </div>
+    </section>
+
+    <!-- ====== PRODUCTS SECTION ====== -->
+    <section id="products-section" class="page-section">
+        <div class="page-container">
+            <!-- KMU Logo -->
+            <img src="C:\Users\mervi\Desktop\website\kmu-logo.jfif" class="kmu-logo" />
+
+            <h1 class="section-title">Our Products</h1>
+
+            <!-- Navigation -->
+            <nav class="nav-links">
+                <button data-page="home">Home</button>
+                <button class="active" data-page="products">Products</button>
+                <button data-page="contact">Contact</button>
+            </nav>
+
+            <!-- Product Grid -->
+            <div class="product-grid">
+                <div class="product-card">
+                    <img src="phone.jpg" alt="Phone" />
+                    <h3>Smartphones</h3>
+                    <p>Latest models with cutting-edge features.</p>
+                </div>
+                <div class="product-card">
+                    <img src="laptop.jpg" alt="Laptop" />
+                    <h3>Laptops</h3>
+                    <p>High performance for work &amp; play.</p>
+                </div>
+                <div class="product-card">
+                    <img src="powerpack.jpg" alt="Power Pack" />
+                    <h3>Power Packs</h3>
+                    <p>Stay charged wherever you go.</p>
+                </div>
+                <div class="product-card">
+                    <img src="headset.jpg" alt="Headset" />
+                    <h3>Headsets</h3>
+                    <p>Immersive sound for every moment.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ====== CONTACT SECTION ====== -->
+    <section id="contact-section" class="page-section">
+        <div class="page-container">
+            <!-- KMU Logo -->
+            <img src="C:\Users\mervi\Desktop\website\kmu-logo.jfif" class="kmu-logo" />
+
+            <h1 class="section-title">Contact Us</h1>
+
+            <!-- Navigation -->
+            <nav class="nav-links">
+                <button data-page="home">Home</button>
+                <button data-page="products">Products</button>
+                <button class="active" data-page="contact">Contact</button>
+            </nav>
+
+            <!-- Contact Card -->
+            <div class="contact-card">
+                <!-- Profile placeholder (no picture) -->
+                <div class="profile-placeholder">
+                    <span class="profile-icon">👤</span>
+                    <span class="profile-label">Mavious Team</span>
+                </div>
+
+                <div class="contact-details">
+                    <p><strong>📞 Phone:</strong> 0779499413 / 0765584219</p>
+                    <p><strong>✉️ Email:</strong> mervious86@gmail.com</p>
+                    <p><strong>📍 Location:</strong> Z401B</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+    JAVASCRIPT – PAGE SWITCHING
+    ============================================================ -->
+    <script>
+        (function() {
+            // Get all sections and all nav buttons
+            const sections = document.querySelectorAll('.page-section');
+            const navButtons = document.querySelectorAll('.nav-links button');
+
+            // Function to switch active page
+            function switchPage(pageId) {
+                // Hide all sections
+                sections.forEach(section => {
+                    section.classList.remove('active-page');
+                });
+
+                // Show the target section
+                const targetSection = document.getElementById(pageId + '-section');
+                if (targetSection) {
+                    targetSection.classList.add('active-page');
+                }
+
+                // Update active class on all nav buttons (across all navs)
+                navButtons.forEach(btn => {
+                    btn.classList.remove('active');
+                    if (btn.dataset.page === pageId) {
+                        btn.classList.add('active');
+                    }
+                });
+
+                // Optional: update body background to match section
+                const body = document.body;
+                if (pageId === 'home') {
+                    body.style.background = '#f4f6fb';
+                } else if (pageId === 'products') {
+                    body.style.background = '#f0f3f8';
+                } else if (pageId === 'contact') {
+                    body.style.background = '#e8ecf2';
+                }
+            }
+
+            // Attach click handlers to all nav buttons
+            navButtons.forEach(btn => {
+                btn.addEventListener('click', function(e) {
+                    const page = this.dataset.page;
+                    if (page) {
+                        switchPage(page);
+                    }
+                });
+            });
+
+            // Set initial page (home)
+            switchPage('home');
+        })();
+    </script>
+
+</body>
+</html>
